@@ -32,9 +32,9 @@ export type DocumentInviteEmailTemplateProps = Partial<TemplateDocumentInvitePro
 
 export const DocumentInviteEmailTemplate = ({
   inviterName = 'Lucas Smith',
-  inviterEmail = 'lucas@documenso.com',
+  inviterEmail = 'lucas@0xmetalabs.com',
   documentName = 'Open Source Pledge.pdf',
-  signDocumentLink = 'https://documenso.com',
+  signDocumentLink = 'https://dochub.ngx.0xmetalabs.com',
   assetBaseUrl = 'http://localhost:3002',
   customBody,
   role,
@@ -65,7 +65,7 @@ export const DocumentInviteEmailTemplate = ({
     <Html>
       <Head />
 
-      <Body className="mx-auto my-auto bg-background font-sans">
+      <Body className="mx-auto my-auto bg-background font-sans text-foreground">
         <Preview>{_(previewText)}</Preview>
 
         <Section>
