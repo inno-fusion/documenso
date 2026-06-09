@@ -24,7 +24,7 @@ export type DocumentReminderEmailTemplateProps = {
 export const DocumentReminderEmailTemplate = ({
   recipientName = 'John Doe',
   documentName = 'Open Source Pledge.pdf',
-  signDocumentLink = 'https://documenso.com',
+  signDocumentLink = 'https://dochub.ngx.0xmetalabs.com',
   assetBaseUrl = 'http://localhost:3002',
   customBody,
   role = RecipientRole.SIGNER,
@@ -41,7 +41,7 @@ export const DocumentReminderEmailTemplate = ({
     <Html>
       <Head />
 
-      <Body className="mx-auto my-auto bg-background font-sans">
+      <Body className="mx-auto my-auto bg-background font-sans text-foreground">
         <Preview>{_(previewText)}</Preview>
 
         <Section>
