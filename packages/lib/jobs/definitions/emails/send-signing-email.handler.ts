@@ -192,7 +192,8 @@ export const run = async ({ payload, io }: { payload: TSendSigningEmailJobDefini
     teamEmail: team?.teamEmail?.email,
     includeSenderDetails: settings.includeSenderDetails,
     reportUrl,
-    newAccountWarningSenderEmail: showNewAccountWarning ? user.email : undefined,
+    showNewAccountWarning,
+    newAccountWarningSenderEmail: user.email,
   });
 
   if (isRecipientEmailValidForSending(recipient)) {

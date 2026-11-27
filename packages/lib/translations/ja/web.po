@@ -14367,6 +14367,10 @@ msgid "Warning: Assistant as last signer"
 msgstr "警告: 最後の署名者がアシスタントです"
 
 #: packages/email/template-components/template-new-account-warning.tsx
+msgid "Warning: This was sent from a new account"
+msgstr ""
+
+#: packages/email/template-components/template-new-account-warning.tsx
 msgid "Warning: This was sent from a new account ({senderEmail})"
 msgstr ""
 
@@ -15914,7 +15918,7 @@ msgstr "あなたのダイレクト署名テンプレート"
 
 #: packages/email/templates/account-disabled.tsx
 #: packages/lib/jobs/definitions/emails/send-account-disabled-email.handler.ts
-msgid "Your Documenso account has been disabled"
+msgid "Your 0xDocHub account has been disabled"
 msgstr ""
 
 #: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx

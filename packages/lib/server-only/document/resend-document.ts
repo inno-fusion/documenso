@@ -271,7 +271,8 @@ export const resendDocument = async ({ id, userId, recipients, teamId, requestMe
         teamName: envelope.team?.name,
         includeSenderDetails: settings.includeSenderDetails,
         reportUrl,
-        newAccountWarningSenderEmail: isNewAccountSender && !selfSigner ? user.email : undefined,
+        showNewAccountWarning: isNewAccountSender && !selfSigner,
+        newAccountWarningSenderEmail: user.email,
       });
 
       const [html, text] = await Promise.all([

@@ -87,10 +87,10 @@ describe('historical service account identity migration', () => {
   });
 
   it('honors an explicit account address override', async () => {
-    vi.stubEnv('NEXT_PRIVATE_LEGACY_SERVICE_ACCOUNT_EMAIL', 'internal@custom.example');
+    vi.stubEnv('NEXT_PRIVATE_LEGACY_SERVICE_ACCOUNT_EMAIL', 'Internal@Custom.Example');
     const rows = seedRows(['serviceaccount@0xmetalabs.com']);
     await migrateLegacyServiceAccount();
     expect(legacyServiceAccountEmail()).toBe('internal@custom.example');
-    expect(rows[0].email).toBe('internal@custom.example');
+    expect(rows[0]).toEqual({ id: 1, email: 'internal@custom.example' });
   });
 });

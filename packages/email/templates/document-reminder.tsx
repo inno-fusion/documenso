@@ -18,6 +18,7 @@ export type DocumentReminderEmailTemplateProps = {
   customBody?: string;
   role: RecipientRole;
   reportUrl?: string;
+  showNewAccountWarning?: boolean;
   newAccountWarningSenderEmail?: string;
 };
 
@@ -29,6 +30,7 @@ export const DocumentReminderEmailTemplate = ({
   customBody,
   role = RecipientRole.SIGNER,
   reportUrl,
+  showNewAccountWarning,
   newAccountWarningSenderEmail,
 }: DocumentReminderEmailTemplateProps) => {
   const { _ } = useLingui();
@@ -45,7 +47,7 @@ export const DocumentReminderEmailTemplate = ({
         <Preview>{_(previewText)}</Preview>
 
         <Section>
-          {newAccountWarningSenderEmail && (
+          {showNewAccountWarning && (
             <TemplateNewAccountWarning senderEmail={newAccountWarningSenderEmail} reportUrl={reportUrl} />
           )}
 

@@ -23,10 +23,7 @@ export type DocumentInviteEmailTemplateProps = Partial<TemplateDocumentInvitePro
   organisationType?: OrganisationType;
   reportUrl?: string;
 
-  /**
-   * The user's own email, not a team email, so the recipient can verify who
-   * actually contacted them.
-   */
+  showNewAccountWarning?: boolean;
   newAccountWarningSenderEmail?: string;
 };
 
@@ -43,6 +40,7 @@ export const DocumentInviteEmailTemplate = ({
   includeSenderDetails,
   organisationType,
   reportUrl,
+  showNewAccountWarning,
   newAccountWarningSenderEmail,
 }: DocumentInviteEmailTemplateProps) => {
   const { _ } = useLingui();
@@ -69,8 +67,15 @@ export const DocumentInviteEmailTemplate = ({
         <Preview>{_(previewText)}</Preview>
 
         <Section>
-          {newAccountWarningSenderEmail && (
-            <TemplateNewAccountWarning senderEmail={newAccountWarningSenderEmail} reportUrl={reportUrl} />
+          {showNewAccountWarning && (
+            <TemplateNewAccountWarning
+              senderEmail={
+                organisationType === OrganisationType.ORGANISATION && !includeSenderDetails
+                  ? undefined
+                  : newAccountWarningSenderEmail
+              }
+              reportUrl={reportUrl}
+            />
           )}
 
           <Container className="mx-auto mt-8 mb-2 max-w-xl rounded-lg border border-border border-solid p-4 backdrop-blur-sm">

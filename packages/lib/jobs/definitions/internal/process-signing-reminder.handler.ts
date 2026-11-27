@@ -107,6 +107,7 @@ export const run = async ({ payload, io }: { payload: TProcessSigningReminderJob
     branding,
     emailLanguage,
     organisationType,
+    settings,
     senderEmail,
     replyToEmail,
     organisationId,
@@ -201,7 +202,11 @@ export const run = async ({ payload, io }: { payload: TProcessSigningReminderJob
       customBody: emailMessage,
       role: recipient.role,
       reportUrl,
-      newAccountWarningSenderEmail: showNewAccountWarning ? envelope.user.email : undefined,
+      showNewAccountWarning,
+      newAccountWarningSenderEmail:
+        organisationType !== OrganisationType.ORGANISATION || settings.includeSenderDetails
+          ? envelope.user.email
+          : undefined,
     });
 
     const [html, text] = await Promise.all([

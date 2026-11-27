@@ -11,7 +11,7 @@ export const legacyServiceAccountEmail = () => {
     // eslint-disable-next-line turbo/no-undeclared-env-vars
     if (process.env.NEXT_PRIVATE_LEGACY_SERVICE_ACCOUNT_EMAIL) {
       // eslint-disable-next-line turbo/no-undeclared-env-vars
-      return process.env.NEXT_PRIVATE_LEGACY_SERVICE_ACCOUNT_EMAIL;
+      return process.env.NEXT_PRIVATE_LEGACY_SERVICE_ACCOUNT_EMAIL.toLowerCase();
     }
 
     const { hostname } = new URL(process.env.NEXT_PUBLIC_WEBAPP_URL || 'http://localhost:3000');
