@@ -88,7 +88,9 @@ COPY --from=builder /app/out/package-lock.json ./package-lock.json
 COPY --from=builder /app/lingui.config.ts ./lingui.config.ts
 COPY --from=builder /app/patches ./patches
 
-RUN npm ci
+# The local Inngest dev CLI is not used to build or run the app.
+# Disable only its binary download; keep the lockfile and other scripts intact.
+RUN npm pkg set 'allowScripts.inngest-cli=false' --json && npm ci
 
 # Then copy all the source code (as it changes more often)
 COPY --from=builder /app/out/full/ .
